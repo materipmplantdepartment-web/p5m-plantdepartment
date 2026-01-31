@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P5M Digital - PT. BATUBARA LAHAT</title>
+    <style>
+        :root {
+            --kuning: #FFD700;
+            --hitam: #1a1a1a;
+            --abu: #f4f4f4;
+            --putih: #ffffff;
+            --aksen: #d4a017;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--abu);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 50px;
+        }
+
+        /* Header Perusahaan */
+        .header-pt {
+            background-color: var(--hitam);
+            color: var(--kuning);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--kuning);
+        }
+        .header-pt h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
+        .header-pt p { margin: 5px 0 0; color: var(--putih); font-size: 12px; font-weight: bold; }
+
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+
+        /* Dropdown Menu */
+        .menu-box {
+            background: var(--putih);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid var(--kuning);
+            border-radius: 8px;
+            font-weight: bold;
+            outline: none;
+        }
+
+        /* Konten Materi */
+        .materi-isi {
+            display: none; /* Sembunyi di awal */
+            background: var(--putih);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 { color: #b48608; border-bottom: 2px solid var(--kuning); padding-bottom: 10px; font-size: 18px; }
+        h3 { font-size: 16px; background: #eee; padding: 5px 10px; border-left: 4px solid var(--hitam); margin-top: 20px; }
+        p, li { line-height: 1.6; font-size: 15px; color: #333; }
+        ul { padding-left: 20px; }
+
+        /* Kotak Pantun */
+        .box-pantun {
+            background: #fffdf0;
+            border: 1px solid var(--kuning);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-style: italic;
+        }
+        .box-pantun strong { display: block; margin-bottom: 5px; color: #856404; font-style: normal; }
+
+        .footer { text-align: center; margin-top: 30px; font-size: 11px; color: #777; }
+    </style>
+
+    <script>
+        function tampilkanP5M() {
+            // Sembunyikan semua materi dulu
+            document.querySelectorAll('.materi-isi').forEach(el => el.style.display = 'none');
+            
+            // Tampilkan yang dipilih
+            var id = document.getElementById("pilihP5M").value;
+            if(id) {
+                document.getElementById(id).style.display = 'block';
+                window.scrollTo({ top: document.getElementById(id).offsetTop - 20, behavior: 'smooth' });
+            }
+        }
+    </script>
+</head>
+<body>
+
+<div class="header-pt">
+    <h1>PT. BATUBARA LAHAT</h1>
+    <p>PLANT DEPARTMENT - SITE LAHAT</p>
+</div>
+
+<div class="container">
+    <div class="menu-box">
+        <select id="pilihP5M" onchange="tampilkanP5M()">
+            <option value="">-- PILIH MATERI P5M --</option>
+            <option value="cuaca">1. Kesadaran Cuaca Ekstrem</option>
+            <option value="b3">2. Hati-hati Cairan Berbahaya (B3)</option>
+            <option value="lingkungan">3. Kesadaran Lingkungan & Workshop</option>
+        </select>
+    </div>
+
+    <!-- MATERI 1: CUACA -->
+    <div id="cuaca" class="materi-isi">
+        <h2>P5M: Kesadaran Cuaca Ekstrem & Dampaknya</h2>
+        <h3>Pembukaan (1 menit)</h3>
+        <p>Selamat pagi, rekan-rekan semua. Belakangan ini cuaca di wilayah Lahat sedang tidak menentu. Hujan turun dengan intensitas tinggi dan durasi lama. Berdasarkan data terbaru dari <strong>BMKG Sumatera Selatan</strong>, curah hujan diprediksi masih kategori menengah hingga tinggi. Kondisi ini bukan sekadar soal "basah-basahan", tapi soal risiko fatal yang meningkat di area kerja kita.</p>
+        
+        <h3>Isi 1 – Apa Artinya bagi Mekanik Plant (1,5 menit)</h3>
+        <ul>
+            <li><strong>Jalur Evakuasi & Akses:</strong> Akses menuju unit yang breakdown di PIT akan jauh lebih berbahaya karena jalan rusak.</li>
+            <li><strong>Risiko Tergelincir:</strong> Unit berisiko merosot saat kita di bawahnya karena area miring atau berlumpur.</li>
+            <li><strong>Bahaya Listrik:</strong> Risiko korsleting atau tersengat meningkat saat menangani kabel di area terbuka.</li>
+        </ul>
+
+        <h3>Isi 2 – Fokus Utama Safety Hari Ini (1,5 menit)</h3>
+        <ul>
+            <li><strong>Landasan Stabil:</strong> Gunakan pad atau balok kayu tambahan saat jacking.</li>
+            <li><strong>Jaga Jarak Aman:</strong> LV masuk ke PIT wajib jaga jarak ekstra dari blind spot alat berat.</li>
+            <li><strong>Waspada Genangan:</strong> Jangan nekat menerjang genangan jika tidak tahu kedalamannya.</li>
+            <li><strong>Komunikasi Radio:</strong> Segera hentikan pekerjaan jika hujan melampaui batas aman.</li>
+        </ul>
+
+        <div class="box-pantun">
+            <strong>Pantun Penutup:</strong>
+            Pergi ke Lahat lewat Tebing Tinggi, <br> Mampir sebentar di Tepian Lematang. <br> Hujan lebat tak perlu ditakuti, <br> Sedia payung sebelum badai datang. <br><br>
+            Beli kopi di pasar bawah, <br> Nikmat diminum saat istirahat. <br> Kerja terencana di area workshop, <br> Pulang selamat keluarga pun sehat.
+        </div>
+    </div>
+
+    <!-- MATERI 2: B3 -->
+    <div id="b3" class="materi-isi">
+        <h2>P5M: Hati-hati Cairan Berbahaya (B3)</h2>
+        <h3>Pembukaan (1 menit)</h3>
+        <p>Selamat pagi, rekan-rekan semua! Hari ini kita bahas soal B3. Sebagai mekanik, tangan kita tiap hari "mandi" oli dan solar. Jangan anggap biasa, cairan ini bisa merusak organ dalam jika masuk pori-pori kulit atau tertelan.</p>
+
+        <h3>Kenapa Ini Penting (1,5 menit)</h3>
+        <ul>
+            <li><strong>Iritasi & Kanker:</strong> Oli bekas mengandung logam berat pemicu kanker kulit.</li>
+            <li><strong>Bahaya Kebakaran:</strong> Uap solar/pembersih bisa memicu api jika ada percikan gerinda atau las.</li>
+            <li><strong>Lingkungan:</strong> Satu tetes oli bisa merusak ribuan liter air tanah alami di Lahat.</li>
+        </ul>
+
+        <h3>Tindakan Praktis & SOP (1,5 menit)</h3>
+        <ul>
+            <li>Gunakan sarung tangan karet (nitrile/rubber).</li>
+            <li>Baca MSDS (Material Safety Data Sheet).</li>
+            <li>Wajib gunakan Drip Tray (nampan penampung) saat membuang oli.</li>
+            <li>Dilarang makan/merokok sebelum cuci tangan bersih dengan sabun.</li>
+            <li>Pastikan wadah tertutup rapat dan diletakkan di atas bund wall.</li>
+        </ul>
+
+        <div class="box-pantun">
+            <strong>Pantun Penutup:</strong>
+            Gadis manis memakai selendang, <br> Pergi ke pasar membeli belati. <br> Oli bekas jangan dipandang, <br> Tangani aman waspada di hati. <br><br>
+            Melihat Bukit Serelo dari kejauhan, <br> Gunung Jempol tegak berdiri. <br> Jaga kebersihan jaga lingkungan, <br> Sehat badan senanglah diri.
+        </div>
+    </div>
+
+    <!-- MATERI 3: LINGKUNGAN -->
+    <div id="lingkungan" class="materi-isi">
+        <h2>P5M: Kesadaran Lingkungan & Kebersihan Workshop</h2>
+        <h3>Pembukaan (1 menit)</h3>
+        <p>Semangat pagi rekan-rekan! Kebersihan area kerja adalah pondasi keselamatan. Lingkungan berantakan adalah "bom waktu" bagi kecelakaan kerja.</p>
+
+        <h3>Kenapa Ini Penting? (1,5 menit)</h3>
+        <ul>
+            <li><strong>Mencegah Terpeleset:</strong> Ceceran oli adalah penyebab utama mekanik cedera jatuh.</li>
+            <li><strong>Pengelolaan Limbah:</strong> Oli bekas berbahaya bagi tanah jika tercecer.</li>
+            <li><strong>Efisiensi:</strong> Alat berserakan memperlambat waktu perbaikan unit.</li>
+            <li><strong>Drainase:</strong> Sampah di selokan workshop bisa memicu genangan saat hujan di Lahat.</li>
+        </ul>
+
+        <h3>Tindakan Praktis Mekanik (1,5 menit)</h3>
+        <ul>
+            <li>Gunakan drip tray saat membuang oli.</li>
+            <li>Bersihkan tumpahan cairan segera, jangan tunggu nanti.</li>
+            <li>Letakkan kunci pada shadow board atau tool box setelah digunakan.</li>
+            <li>Pisahkan majun bekas oli ke tempat sampah khusus B3.</li>
+        </ul>
+
+        <div class="box-pantun">
+            <strong>Pantun Penutup:</strong>
+            Jalan-jalan ke Tepian Lematang, <br> Melihat pemandangan di sore hari. <br> Tumpahan oli jangan dipandang, <br> Segera bersihkan amankan diri. <br><br>
+            Beli kopi di Pasar Bawah, <br> Nikmat diminum bersama kawan. <br> Workshop bersih kerja pun mudah, <br> Pulang selamat idaman karyawan.
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 PT. BATUBARA LAHAT <br> Safety First, Production Follow!
+    </div>
+</div>
+
+</body>
+</html>
